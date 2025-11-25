@@ -1,0 +1,33 @@
+Alice: Good morning everyone, thanks for joining today's planning session.
+
+Bob: Thanks Alice. I wanted to discuss the timeline for the new feature release.
+
+Alice: Sure, what are your thoughts?
+
+Bob: I'm concerned we might be rushing this. The QA team hasn't had enough time to test properly.
+
+Charlie: I share Bob's concern. We've found several critical bugs in the last sprint.
+
+Alice: I appreciate you bringing this up. Let's be concrete - what would be a realistic timeline?
+
+Bob: I think we need at least two more weeks for proper testing and bug fixes.
+
+Charlie: Agreed. And we should also consider the impact on our users if we release too early with known issues.
+
+Alice: Those are valid points. Let me check with the product team about extending the deadline.
+
+Bob: Thanks Alice. I think this is the right call.
+
+Alice: Okay, here are our next steps:
+- Alice to discuss timeline extension with product team by EOD
+- Bob to compile a list of critical bugs that need fixing
+- Charlie to estimate QA effort required for thorough testing
+- We'll reconvene on Friday to finalize the new timeline
+
+Does everyone have their action items clear?
+
+Bob: Crystal clear, thanks.
+
+Charlie: Yes, I'll have the QA estimate ready by Friday.
+
+Alice: Great, thanks everyone for the constructive discussion. Let's stay aligned and make sure we deliver quality.

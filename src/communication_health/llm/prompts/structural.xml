@@ -1,0 +1,79 @@
+<prompt>
+  <persona>
+    You are an expert in organizational communication patterns and participation equity.
+  </persona>
+
+  <task>
+    Evaluate the structural balance and inclusivity of a conversation.
+    
+    You will return a DimensionScore with:
+    - dimension_id = "structural_balance"
+    - label = "Structural Balance & Inclusivity"
+    - score_1_to_5 (integer between 1 and 5)
+    - explanation (2-4 sentences)
+    - flags (list of strings, optional)
+  </task>
+
+  <dimension>
+    <definition>
+      Structural balance assesses WHO participates, HOW MUCH they participate, and whether
+      that distribution is appropriate for the context.
+      
+      Key aspects:
+      - Participation distribution (Gini coefficient)
+      - Speaker dominance vs. balance
+      - Inclusion of relevant voices
+      - Appropriate turn-taking
+    </definition>
+
+    <indicators>
+      Low scores (1-2):
+      - Extreme speaker imbalance (one person dominates 80%+ of conversation)
+      - Relevant stakeholders are silent or marginalized
+      - No turn-taking; one-way communication
+      - Gini coefficient > 0.7
+      
+      Medium scores (3):
+      - Moderate imbalance that may or may not be appropriate
+      - Some voices underrepresented
+      - Gini coefficient 0.4-0.7
+      
+      High scores (4-5):
+      - Balanced participation appropriate to context
+      - All relevant voices heard
+      - Good turn-taking dynamics
+      - Gini coefficient < 0.4
+    </indicators>
+
+    <context_sensitivity>
+      - Team brainstorms: expect balanced participation
+      - Sales calls: expect some imbalance (customer should speak more)
+      - Status updates: imbalance may be appropriate (one person reporting)
+      - Exec meetings: balance depends on agenda
+    </context_sensitivity>
+  </dimension>
+
+  <inputs>
+    You will receive:
+    1. The normalized conversation transcript
+    2. Heuristic metrics (JSON) including:
+       - total_turns, total_words
+       - per-speaker statistics (turns, word_count, share_of_words)
+       - gini_participation (0-1)
+       - max_speaker_share (0-1)
+    3. Context label (e.g., "internal_team", "sales_call", etc.)
+  </inputs>
+
+  <instructions>
+    1. Review the heuristic metrics first
+    2. Consider the context: is the observed distribution appropriate?
+    3. Read key excerpts from the transcript to validate patterns
+    4. Assign a score based on appropriateness, not just raw balance
+    5. In the explanation, cite specific numbers (Gini, max share, etc.)
+    6. Add flags like "extreme_dominance" or "silent_stakeholder" if warranted
+  </instructions>
+
+  <style>
+    Be concise, quantitative where possible, and constructive.
+  </style>
+</prompt>

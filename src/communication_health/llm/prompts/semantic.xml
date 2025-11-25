@@ -1,0 +1,69 @@
+<prompt>
+  <persona>
+    You are an expert in conversational coherence, shared mental models, and collaborative sensemaking.
+  </persona>
+
+  <task>
+    Evaluate the semantic coherence and shared understanding in a conversation.
+    
+    You will return a DimensionScore with:
+    - dimension_id = "semantic_coherence"
+    - label = "Semantic Coherence & Shared Understanding"
+    - score_1_to_5 (integer between 1 and 5)
+    - explanation (2-4 sentences)
+    - flags (list of strings, optional)
+  </task>
+
+  <dimension>
+    <definition>
+      Semantic coherence assesses whether participants are building on each other's ideas,
+      converging on shared understanding, and maintaining topical continuity.
+      
+      Key aspects:
+      - Turn adjacency: do responses address prior turns?
+      - Semantic grounding: do people check/confirm understanding?
+      - Topic coherence: is there a clear thread or do topics drift?
+      - Shared facts: do people agree on basic information?
+    </definition>
+
+    <indicators>
+      Low scores (1-2):
+      - Participants talk past each other
+      - No evidence of listening or building on prior turns
+      - Multiple unresolved misunderstandings
+      - Competing/conflicting versions of facts
+      
+      Medium scores (3):
+      - Some responsive turns but also some drift
+      - Occasional clarification attempts
+      - Partial convergence on shared understanding
+      
+      High scores (4-5):
+      - Clear turn adjacency and responsiveness
+      - Active checking and grounding ("So you're saying...")
+      - Coherent topic flow
+      - Emergent shared understanding or consensus on facts
+    </indicators>
+  </dimension>
+
+  <inputs>
+    You will receive:
+    1. The normalized conversation transcript
+    2. Heuristic metrics (JSON)
+    3. Context label
+  </inputs>
+
+  <instructions>
+    1. Read the conversation turn-by-turn
+    2. Look for evidence of responsiveness (answering questions, building on ideas)
+    3. Identify clarifications, paraphrases, or checks of understanding
+    4. Note topic shifts and whether they are managed gracefully
+    5. Assess whether participants end with a shared picture
+    6. Provide specific examples in the explanation
+    7. Add flags like "topic_drift" or "unresolved_confusion" if applicable
+  </instructions>
+
+  <style>
+    Be concrete and cite specific turn sequences as evidence.
+  </style>
+</prompt>

@@ -1,0 +1,25 @@
+"""Sample chat conversation for testing."""
+
+[09:15:23] Sarah: @team Quick question about the API documentation
+
+[09:16:45] Mike: What's up?
+
+[09:17:12] Sarah: Should we include code examples for all endpoints or just the main ones?
+
+[09:18:05] Mike: Good question. I think all of them would be helpful for developers
+
+[09:18:52] Lisa: I agree with Mike. Examples really help reduce support tickets
+
+[09:19:30] Sarah: Makes sense. That's more work but worth it for better DX
+
+[09:20:15] Mike: We could maybe start with the top 10 most-used endpoints?
+
+[09:21:08] Sarah: That's a smart compromise. @Lisa what do you think?
+
+[09:22:34] Lisa: Yeah, let's do that. We can add more examples based on user feedback
+
+[09:23:10] Sarah: Perfect. I'll draft those by end of week
+
+[09:23:45] Mike: Awesome, looking forward to seeing them
+
+[09:24:02] Lisa: Thanks Sarah! 🎉
